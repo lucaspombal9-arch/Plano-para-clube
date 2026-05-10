@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== PWA — Manifest & Icons ===== -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00C851">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Entrar no Clube">
+<meta name="application-name" content="Entrar no Clube">
+<meta name="msapplication-TileColor" content="#080808">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="shortcut icon" href="favicon.ico">
+<!-- Apple Touch Icon -->
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- iOS Splash-screen color hint -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<title>Relatório — Como Entrar num Clube · LP</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --border: #222222;
+  --border2: #2e2e2e;
+  --text: #e8e8e8;
+  --muted: #555;
+  --muted2: #888;
+  --green: #00C851;
+  --red: #F44336;
+  --yellow: #FFD600;
+  --blue: #1565C0;
+  --orange: #FF6F00;
+  --purple: #8b5cf6;
+  --ao: #cc0000;
+  --pt: #006600;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* ===== MASTHEAD ===== */
+.masthead {
+  border-bottom: 2px solid var(--border2);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.masthead-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 7vw, 72px);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.h1-l1 { color: var(--text); }
+.h1-l2 { color: var(--green); }
+.h1-l3 { color: var(--ao); }
+.h1-l4 {
+  font-size: 0.36em;
+  font-weight: 400;
+  color: var(--muted2);
+  letter-spacing: 3px;
+  display: block;
+  margin-top: 8px;
+}
+
+.meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.meta-pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  color: var(--muted2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===== SECTION ===== */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 0 18px;
+}
+
+.section-head h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border2);
+}
+
+.sn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  letter-spacing: 2px;
+}
+
+/* ===== COUNTRY BANNER ===== */
+.country-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid;
+}
+
+.country-banner.angola {
+  border-color: var(--ao);
+  background: rgba(204,0,0,0.05);
+}
+
+.country-banner.portugal {
+  border-color: var(--pt);
+  background: rgba(0,102,0,0.05);
+}
+
+.cb-flag { font-size: 28px; }
+
+.cb-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.country-banner.angola .cb-name { color: var(--ao); }
+.country-banner.portugal .cb-name { color: var(--pt); }
+
+.cb-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  letter-spacing: 1px;
+}
+
+/* ===== CLUB CARDS ===== */
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.club-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.club-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+}
+
+.club-card.tier1::before { background: var(--green); }
+.club-card.tier2::before { background: var(--yellow); }
+.club-card.tier3::before { background: var(--orange); }
+
+.club-card:hover { border-color: var(--border2); }
+
+.cc-rank {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.club-card.tier1 .cc-rank { color: var(--green); }
+.club-card.tier2 .cc-rank { color: var(--yellow); }
+.club-card.tier3 .cc-rank { color: var(--orange); }
+
+.cc-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.cc-desc {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.cc-action {
+  background: var(--surface2);
+  border-left: 3px solid var(--border2);
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text);
+  font-style: italic;
+}
+
+.cc-contact {
+  margin-top: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ===== PROCESS STEPS ===== */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+}
+
+.step-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--border2);
+}
+
+.step-num.active { color: var(--green); }
+.step-num.warn { color: var(--yellow); }
+.step-num.critical { color: var(--ao); }
+
+.step-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.7;
+}
+
+/* ===== VISA BOX ===== */
+.visa-box {
+  background: rgba(244,67,54,0.05);
+  border: 1px solid rgba(244,67,54,0.2);
+  border-left: 4px solid var(--red);
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+
+.vb-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--red);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vb-row {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(244,67,54,0.1);
+  font-size: 12px;
+  align-items: flex-start;
+}
+
+.vb-row:last-child { border-bottom: none; }
+
+.vb-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--red);
+  letter-spacing: 1px;
+  min-width: 120px;
+  padding-top: 2px;
+  text-transform: uppercase;
+}
+
+.vb-val { color: var(--muted2); line-height: 1.6; }
+
+/* ===== DOCS LIST ===== */
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.doc-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.doc-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  color: var(--border2);
+  font-weight: 500;
+  min-width: 24px;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.doc-text {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.6;
+}
+
+.doc-text strong { color: var(--text); font-size: 13px; }
+
+/* ===== ACTION PLAN TABLE ===== */
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.plan-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border2);
+}
+
+.plan-table td {
+  padding: 12px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+  color: var(--muted2);
+}
+
+.plan-table tr:last-child td { border-bottom: none; }
+
+.plan-table td:first-child {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.plan-table td:nth-child(2) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+}
+
+.tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  padding: 2px 6px;
+  letter-spacing: 1px;
+  margin-right: 4px;
+  margin-top: 2px;
+}
+
+.tag-ao { background: rgba(204,0,0,0.12); color: var(--ao); }
+.tag-pt { background: rgba(0,102,0,0.12); color: var(--pt); }
+.tag-now { background: rgba(0,200,81,0.1); color: var(--green); }
+.tag-warn { background: rgba(255,214,0,0.1); color: var(--yellow); }
+.tag-critical { background: rgba(244,67,54,0.1); color: var(--red); }
+
+/* ===== LEAGUE STRUCTURE ===== */
+.league-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.ladder-rung {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.ladder-rung::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+
+.ladder-rung.l1::before { background: #FFD700; }
+.ladder-rung.l2::before { background: #aaa; }
+.ladder-rung.l3::before { background: #cd7f32; }
+.ladder-rung.l4::before { background: var(--muted); }
+.ladder-rung.target::before { background: var(--green); }
+.ladder-rung.target { border-color: rgba(0,200,81,0.3); }
+
+.lr-league {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  min-width: 180px;
+}
+
+.lr-desc { font-size: 12px; color: var(--muted2); flex: 1; }
+
+.lr-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border: 1px solid;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.badge-target { color: var(--green); border-color: var(--green); background: rgba(0,200,81,0.07); }
+.badge-later { color: var(--muted); border-color: var(--muted); }
+
+/* ===== QUOTE ===== */
+.big-quote {
+  border: 1px solid var(--border2);
+  padding: 24px 28px;
+  margin: 28px 0;
+  position: relative;
+}
+
+.bq-mark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--border2);
+  line-height: 0.6;
+  position: absolute;
+  top: 16px; left: 16px;
+}
+
+.bq-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding-left: 28px;
+  color: var(--text);
+}
+
+.bq-source {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 10px;
+  padding-left: 28px;
+  letter-spacing: 2px;
+}
+
+/* ===== ALERT ===== */
+.alert {
+  padding: 16px 20px;
+  margin: 16px 0;
+  border-left: 4px solid;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.alert.green { background: rgba(0,200,81,0.05); border-color: var(--green); color: var(--muted2); }
+.alert.green strong { color: var(--green); }
+.alert.yellow { background: rgba(255,214,0,0.05); border-color: var(--yellow); color: var(--muted2); }
+.alert.yellow strong { color: var(--yellow); }
+.alert.red { background: rgba(244,67,54,0.05); border-color: var(--red); color: var(--muted2); }
+.alert.red strong { color: var(--red); }
+
+/* ===== PHASE TIMELINE ===== */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.phase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.phase-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.phase-card.p1::after { background: var(--green); }
+.phase-card.p2::after { background: var(--yellow); }
+.phase-card.p3::after { background: var(--ao); }
+
+.ph-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--border2);
+  margin-bottom: 4px;
+}
+
+.phase-card.p1 .ph-num { color: rgba(0,200,81,0.15); }
+.phase-card.p2 .ph-num { color: rgba(255,214,0,0.15); }
+.phase-card.p3 .ph-num { color: rgba(204,0,0,0.15); }
+
+.ph-period {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.phase-card.p1 .ph-period { color: var(--green); }
+.phase-card.p2 .ph-period { color: var(--yellow); }
+.phase-card.p3 .ph-period { color: var(--ao); }
+
+.ph-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.ph-items {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 2;
+}
+
+.ph-items span {
+  display: block;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+.ph-items span:last-child { border-bottom: none; }
+
+/* ===== FOOTER ===== */
+.footer-bar {
+  margin-top: 60px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 38px; }
+  .step { grid-template-columns: 36px 1fr; }
+  .step-num { font-size: 32px; }
+  .section-head h2 { font-size: 22px; }
+  .lr-league { min-width: 130px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-tag">📋 Relatório estratégico · LP · Lateral Direito · 17 anos</div>
+  <h1>
+    <div class="h1-l1">COMO ENTRAR</div>
+    <div class="h1-l2">NUM CLUBE</div>
+    <div class="h1-l3">Angola + Portugal</div>
+    <span class="h1-l4">Processo completo · Clubes · Testes · Visto · Plano de ação</span>
+  </h1>
+  <div class="meta-row">
+    <span class="meta-pill">🇦🇴 ANGOLA</span>
+    <span class="meta-pill">🇵🇹 PORTUGAL</span>
+    <span class="meta-pill">SUB-19 / JUNIORES</span>
+    <span class="meta-pill">LATERAL DIREITO</span>
+    <span class="meta-pill">SEM CLUBE</span>
+  </div>
+</div>
+
+<!-- ALERT INTRO -->
+<div class="alert green">
+  <strong>Nota de contexto:</strong> Este relatório foi construído com base em pesquisa sobre como funciona o recrutamento em Angola e Portugal para jogadores de 17 anos sem clube. Cada seção tem ações concretas — não é teoria, é o que realmente funciona no terreno.
+</div>
+
+
+<!-- ======================================= -->
+<!-- PARTE 1 — ANGOLA -->
+<!-- ======================================= -->
+
+<div class="section-head">
+  <span class="sn">PARTE 01</span>
+  <h2>Angola — Onde Começar</h2>
+</div>
+
+<div class="country-banner angola">
+  <div class="cb-flag">🇦🇴</div>
+  <div>
+    <div class="cb-name">Angola</div>
+    <div class="cb-sub">Primeiro passo obrigatório antes de qualquer saída para o exterior</div>
+  </div>
+</div>
+
+<p style="font-size:13px; color:var(--muted2); margin-bottom:20px; line-height:1.8;">Com 17 anos, estás no escalão <strong style="color:var(--text)">Juniores (17–19 anos)</strong> — ainda elegível para as academias angolanas de topo. A janela está aberta, mas fecha em breve. O objetivo aqui é duplo: entrar num clube angolano <em>e</em> construir o vídeo e o historial que um clube português vai exigir.</p>
+
+<!-- ACADEMIAS E CLUBES -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">1.1</span>
+  <h2 style="font-size:20px;">Os clubes com estrutura de formação</h2>
+</div>
+
+<div class="club-grid">
+
+  <div class="club-card tier1">
+    <div class="cc-rank">⭐ Prioridade 1</div>
+    <div class="cc-name">Academia de Futebol de Angola (AFA)</div>
+    <div class="cc-desc">O projeto de formação mais estruturado de Angola. Sediado em Luanda (Belas). Tem 5 campos, ginásio, psicólogo, sala de vídeo. Forma jogadores para os grandes clubes angolanos e para o exterior. O processo de scouting inclui testes diretos — é o teu caminho.</div>
+    <div class="cc-action">✦ Escalão para ti: Juniores (17–19). Contacta diretamente pelo site ou Instagram oficial.</div>
+    <div class="cc-contact">academiafutebolangola.com · Instagram: @academiafuteboldeangola</div>
+  </div>
+
+  <div class="club-card tier1">
+    <div class="cc-rank">⭐ Prioridade 1</div>
+    <div class="cc-name">Petro Atlético de Luanda</div>
+    <div class="cc-desc">O clube mais titulado de Angola. Tem estrutura de formação no Complexo do Catetão com equipe Sub-17 que compete a nível nacional. Fornece jogadores à Seleção Angolana sub-17 regularmente. Tem academia júnior ativa com inscrições abertas para escalões de formação.</div>
+    <div class="cc-action">✦ Instagram/Facebook oficial do clube. Manda vídeo + dados em mensagem direta.</div>
+    <div class="cc-contact">petroatletico.co.ao · Facebook: Petro de Luanda (oficial)</div>
+  </div>
+
+  <div class="club-card tier2">
+    <div class="cc-rank">Prioridade 2</div>
+    <div class="cc-name">1º de Agosto</div>
+    <div class="cc-desc">Segundo maior clube de Angola, rival direto do Petro. Tem estrutura de formação completa e participa nas mesmas competições juvenis nacionais. Menos exposto que o Petro mas igualmente relevante para quem quer dar o próximo passo.</div>
+    <div class="cc-action">✦ Contacto via site oficial e redes sociais. Processo idêntico ao do Petro.</div>
+    <div class="cc-contact">primeiroagosto.com</div>
+  </div>
+
+  <div class="club-card tier2">
+    <div class="cc-rank">Prioridade 2 · Fora de Luanda</div>
+    <div class="cc-name">Wiliete SC (Benguela)</div>
+    <div class="cc-desc">Academia de futebol criada em Benguela. É a opção mais relevante fora da capital para quem não está em Luanda. Compete na Girabola e tem estrutura de formação crescente.</div>
+    <div class="cc-action">✦ Se não estás em Luanda, esta é a alternativa regional mais estruturada.</div>
+    <div class="cc-contact">Contacto via Facebook oficial do clube</div>
+  </div>
+
+</div>
+
+<!-- COMO FUNCIONA O RECRUTAMENTO EM ANGOLA -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">1.2</span>
+  <h2 style="font-size:20px;">Como funciona o recrutamento em Angola</h2>
+</div>
+
+<p style="font-size:12px; color:var(--muted2); margin-bottom:14px; line-height:1.7;">Angola não tem um sistema centralizado de peneiras públicas. O scouting funciona de 3 formas específicas:</p>
+
+<div class="steps">
+
+  <div class="step">
+    <div class="step-num active">1</div>
+    <div>
+      <div class="step-title">Testes Diretos (o teu caminho)</div>
+      <div class="step-desc">A AFA e os grandes clubes fazem testes diretos por solicitação. Envias o vídeo + dados pessoais (nome, idade, posição, contacto) via redes sociais ou email. O processo é informal mas funciona — é assim que a maioria dos jogadores sem clube entra. Insistência é essencial porque as respostas demoram.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num active">2</div>
+    <div>
+      <div class="step-title">Visibilidade em Torneios Locais</div>
+      <div class="step-desc">Os olheiros do Petro e da AFA frequentam torneios locais e peladas organizadas nos bairros de Luanda. Qualquer competição local é visibilidade real. Jogar futsal, campeonatos de bairro, peladas regulares — tudo conta. A AFA tem protocolo direto com núcleos e equipes de bairro.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div>
+      <div class="step-title">Identificação em Escolinhas (menos relevante para ti)</div>
+      <div class="step-desc">A AFA identifica talentos nas escolinhas de formação. Para quem tem 10–14 anos, este é o caminho principal. Para os teus 17 anos, o teste direto é mais eficaz — não vais entrar pela escolinha a essa idade.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PROCESSO PASSO A PASSO EM ANGOLA -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">1.3</span>
+  <h2 style="font-size:20px;">Passo a passo para entrar em Angola</h2>
+</div>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num active">1</div>
+    <div>
+      <div class="step-title">Grava o vídeo — esta semana</div>
+      <div class="step-desc">Câmera fixa, de lado, boa luz. 4 a 6 minutos. Mostra: cruzamento com os dois pés, condução no corredor, 1 ou 2 situações de 1x1 defensivo, saída de bola. Se tiveres jogo real filmado, inclui obrigatoriamente — olheiro quer ver contexto de jogo, não só dribles em cones. Sem narração, sem música, câmera estática.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num active">2</div>
+    <div>
+      <div class="step-title">Manda mensagem direta com o vídeo</div>
+      <div class="step-desc">AFA (Instagram @academiafuteboldeangola) e Petro Atlético (Facebook/Instagram oficial). Mensagem curta: nome, idade, posição (lateral direito), cidade, link do vídeo, pedido de teste. Sem texto longo. Manda para os dois no mesmo dia. Se não responderam em 2 semanas, manda de novo.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num warn">3</div>
+    <div>
+      <div class="step-title">Entra em qualquer competição local</div>
+      <div class="step-desc">Enquanto esperas resposta dos clubes, entra num torneio de futsal, campeonato de bairro, pelada regular com equipas organizadas. Qualquer coisa que te ponha a jogar com regularidade. Precisas de jogo real para o vídeo e para a tua própria evolução — treino em casa sozinho tem limite.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div>
+      <div class="step-title">Insiste e alarga o raio</div>
+      <div class="step-desc">Se Petro e AFA não responderem, contacta o 1º de Agosto, o Interclube, o Kabuscorp e o Sagrada Esperança. Todos têm estruturas juvenis. Em Angola, a insistência direta e a visibilidade nos torneios locais são os dois únicos caminhos reais.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="divider"></div>
+
+
+<!-- ======================================= -->
+<!-- PARTE 2 — PORTUGAL -->
+<!-- ======================================= -->
+
+<div class="section-head">
+  <span class="sn">PARTE 02</span>
+  <h2>Portugal — A Porta para a Europa</h2>
+</div>
+
+<div class="country-banner portugal">
+  <div class="cb-flag">🇵🇹</div>
+  <div>
+    <div class="cb-name">Portugal</div>
+    <div class="cb-sub">O país europeu que mais importa jogadores africanos · Rota consolidada</div>
+  </div>
+</div>
+
+<!-- ESTRUTURA DO FUTEBOL PORTUGUÊS -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">2.1</span>
+  <h2 style="font-size:20px;">Como está organizado o futebol português</h2>
+</div>
+
+<p style="font-size:12px; color:var(--muted2); margin-bottom:14px; line-height:1.7;">O sistema tem 4 divisões principais. Para um jogador de 17 anos de Angola sem clube, o caminho realista <strong style="color:var(--yellow)">não é Benfica ou Sporting</strong> — é entrar pelas divisões inferiores e subir. Eis onde deves focar:</p>
+
+<div class="league-ladder">
+  <div class="ladder-rung l1">
+    <div class="lr-league" style="color:#FFD700;">Primeira Liga</div>
+    <div class="lr-desc">18 clubes. Porto, Benfica, Sporting dominam. Irrelevante para ti agora.</div>
+    <div class="lr-badge badge-later">Futuro distante</div>
+  </div>
+  <div class="ladder-rung l2">
+    <div class="lr-league" style="color:#aaa;">Segunda Liga</div>
+    <div class="lr-desc">Profissional. Salário médio ~€1.000/mês. Possível em 3–5 anos com a progressão certa.</div>
+    <div class="lr-badge badge-later">Futuro próximo</div>
+  </div>
+  <div class="ladder-rung l3">
+    <div class="lr-league" style="color:#cd7f32;">Liga 3</div>
+    <div class="lr-desc">20 equipas. Semi-profissional. Olheiros da Segunda Liga observam aqui regularmente.</div>
+    <div class="lr-badge badge-later">Objetivo em 1–2 anos</div>
+  </div>
+  <div class="ladder-rung target">
+    <div class="lr-league" style="color:var(--green);">Campeonato de Portugal</div>
+    <div class="lr-desc">4ª divisão. Acessível para jogadores estrangeiros. Onde angolanos entram com mais frequência. Olheiros de clubes maiores observam aqui.</div>
+    <div class="lr-badge badge-target">✦ ENTRADA REALISTA</div>
+  </div>
+  <div class="ladder-rung target">
+    <div class="lr-league" style="color:var(--green);">Ligas Distritais</div>
+    <div class="lr-desc">Amador. Mais fácil de entrar. Muitos jogadores africanos começam aqui antes de subir. Menos pressão, mais tempo para te adaptar.</div>
+    <div class="lr-badge badge-target">✦ PONTO DE ENTRADA</div>
+  </div>
+</div>
+
+<!-- CLUBES ALVO -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">2.2</span>
+  <h2 style="font-size:20px;">Clubes alvo para jogadores angolanos</h2>
+</div>
+
+<p style="font-size:12px; color:var(--muted2); margin-bottom:14px; line-height:1.7;">Com base no histórico de jogadores angolanos em Portugal, estes são os clubes com mais presença de jogadores angolanos e que têm estruturas de formação / juniores activas:</p>
+
+<div class="club-grid">
+
+  <div class="club-card tier1">
+    <div class="cc-rank">Histórico com angola · Lisboa</div>
+    <div class="cc-name">Desportivo Moscavide</div>
+    <div class="cc-desc">Clube do distrito de Lisboa com o maior histórico de jogadores angolanos em Portugal segundo os dados do Zerozero. Zona de Lisboa. Liga Distrital. Mais acessível para primeiros contactos.</div>
+    <div class="cc-action">✦ Contacto via site oficial ou email do clube. Procura o Departamento de Formação.</div>
+  </div>
+
+  <div class="club-card tier1">
+    <div class="cc-rank">Histórico com angola · Lisboa</div>
+    <div class="cc-name">Estrela da Amadora</div>
+    <div class="cc-desc">Clube histórico de Lisboa com presença significativa de jogadores angolanos no histórico. Disputa competições distritais e nacionais. Zona da Grande Lisboa — a maior comunidade angolana de Portugal.</div>
+    <div class="cc-action">✦ Email do clube + formulário de formação no site oficial.</div>
+  </div>
+
+  <div class="club-card tier2">
+    <div class="cc-rank">Formação ativa · Lisboa</div>
+    <div class="cc-name">Académico de Santarém / União de Santarém</div>
+    <div class="cc-desc">Clubes do centro de Portugal com histórico de jovens africanos nas categorias de formação. Campeonato de Portugal. Menos competição por vagas do que em Lisboa.</div>
+    <div class="cc-action">✦ Email direto ao Departamento de Scouting / Formação Desportiva.</div>
+  </div>
+
+  <div class="club-card tier2">
+    <div class="cc-rank">Grande clube · Candidatura formal</div>
+    <div class="cc-name">SL Benfica (Scouting)</div>
+    <div class="cc-desc">O Benfica tem um departamento de scouting internacional formal. Não é o caminho mais rápido, mas o formulário está disponível no site oficial. O teu perfil fica registado — não custa nada enviar.</div>
+    <div class="cc-action">✦ Formulário online em slbenfica.pt — secção "Recrutamento de Jogadores".</div>
+    <div class="cc-contact">slbenfica.pt → Futebol Formação → Recrutamento de Jogadores</div>
+  </div>
+
+</div>
+
+<!-- O PROCESSO DE ACREDITAÇÃO -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">2.3</span>
+  <h2 style="font-size:20px;">Como funciona o processo de teste em Portugal</h2>
+</div>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num active">1</div>
+    <div>
+      <div class="step-title">Acreditação — o teste formal</div>
+      <div class="step-desc">Em Portugal chama-se "acreditação" ao teste para entrar numa equipa de formação. Funciona assim: envias o vídeo + dados por email ao clube → o clube analisa → se houver interesse, agenda 1 a 3 sessões de treino com a equipa → se passares, assinas um Contrato de Formação Desportiva (CFD).</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num active">2</div>
+    <div>
+      <div class="step-title">O vídeo decide se és chamado</div>
+      <div class="step-desc">Sem vídeo, não há teste. O vídeo precisa de mostrar: técnica dos dois pés, situação de 1x1 defensivo, cruzamento, saída de bola, velocidade no corredor. Filmado de forma limpa, sem edição exagerada, com jogo real se possível. Manda para o email do Departamento de Formação do clube.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num warn">3</div>
+    <div>
+      <div class="step-title">O clube assina o contrato de formação</div>
+      <div class="step-desc">Se passares, o clube emite um Contrato de Formação Desportiva. Este contrato é obrigatório para a inscrição na Federação Portuguesa de Futebol (FPF). Sem contrato, não jogas em competição oficial. O clube tem de estar certificado pela FPF para poder assinar contratos de formação.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num critical">4</div>
+    <div>
+      <div class="step-title">Inscrição na FPF</div>
+      <div class="step-desc">Com o contrato assinado e o visto regularizado, o clube regista-te no sistema SCORE da FPF. Só depois de registado podes jogar em competições oficiais. Este processo demora geralmente 1 a 4 semanas após chegada a Portugal.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- O VISTO — SECÇÃO CRÍTICA -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">2.4</span>
+  <h2 style="font-size:20px;">O visto — o ponto mais crítico</h2>
+</div>
+
+<div class="alert red">
+  <strong>Atenção máxima:</strong> Entrar em Portugal sem documentação correcta como jogador é ilegal e pode destruir a tua carreira antes de começar. Em 2018, o SEF (serviço de imigração português) encontrou dezenas de jogadores africanos em situação irregular. Não sejas um deles.
+</div>
+
+<div class="visa-box">
+  <div class="vb-title">⚠️ Visto Desportivo Amador — E5</div>
+
+  <div class="vb-row">
+    <div class="vb-label">O que é</div>
+    <div class="vb-val">Visto de estada temporária para exercício de atividade desportiva amadora em Portugal. Válido por até 1 ano, renovável. É o documento que te permite jogar legalmente num clube amador português.</div>
+  </div>
+  <div class="vb-row">
+    <div class="vb-label">Quem emite</div>
+    <div class="vb-val">Consulado de Portugal em Angola (Luanda). Pedido feito antes de viajares — não é possível regularizar quando já estás em Portugal sem documentação.</div>
+  </div>
+  <div class="vb-row">
+    <div class="vb-label">Dependência crítica</div>
+    <div class="vb-val">Sem um clube que te aceite e assine o termo de responsabilidade, o Consulado não emite o visto. A sequência obrigatória é: clube aceita → clube assina termo → tu pedes o visto → tu viajas.</div>
+  </div>
+  <div class="vb-row">
+    <div class="vb-label">Prazo após aceitação</div>
+    <div class="vb-val">A FPF aceita o pedido de transferência internacional antes da tua chegada. Depois da aceitação, o clube tem 60 dias para demonstrar a legalidade da tua entrada.</div>
+  </div>
+  <div class="vb-row">
+    <div class="vb-label">Responsabilidade do clube</div>
+    <div class="vb-val">O clube assume por escrito responsabilidade pelo teu alojamento, cuidados de saúde, e despesas de regresso ao país de origem. Isso significa que o clube precisa de te querer mesmo.</div>
+  </div>
+</div>
+
+<!-- DOCUMENTOS -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">2.5</span>
+  <h2 style="font-size:20px;">Documentos necessários para o visto</h2>
+</div>
+
+<div class="docs-grid">
+  <div class="doc-item">
+    <div class="doc-num">01</div>
+    <div class="doc-text"><strong>Passaporte válido</strong><br>Com validade de pelo menos 3 meses acima da duração da estada pretendida.</div>
+  </div>
+  <div class="doc-item">
+    <div class="doc-num">02</div>
+    <div class="doc-text"><strong>Fotografias tipo passe</strong><br>Duas fotografias iguais, atualizadas.</div>
+  </div>
+  <div class="doc-item">
+    <div class="doc-num">03</div>
+    <div class="doc-text"><strong>Registo criminal</strong><br>Do país de origem (Angola). Pedido na polícia angolana.</div>
+  </div>
+  <div class="doc-item">
+    <div class="doc-num">04</div>
+    <div class="doc-text"><strong>Seguro de viagem</strong><br>Que cubra despesas médicas e eventual repatriamento.</div>
+  </div>
+  <div class="doc-item">
+    <div class="doc-num">05</div>
+    <div class="doc-text"><strong>Carta do clube</strong><br>Contrato ou carta por período inferior a 1 ano, com identificação do clube.</div>
+  </div>
+  <div class="doc-item">
+    <div class="doc-num">06</div>
+    <div class="doc-text"><strong>Termo de responsabilidade</strong><br>Assinado pelo clube — o documento mais importante. Sem ele, sem visto.</div>
+  </div>
+  <div class="doc-item">
+    <div class="doc-num">07</div>
+    <div class="doc-text"><strong>Documento da FPF</strong><br>Certificação da atividade desportiva a realizar, emitida pela Federação Portuguesa de Futebol.</div>
+  </div>
+  <div class="doc-item">
+    <div class="doc-num">08</div>
+    <div class="doc-text"><strong>Meios de subsistência</strong><br>Prova de que tens como te sustentar em Portugal (carta do clube + conta bancária).</div>
+  </div>
+</div>
+
+<p style="font-size:11px; color:var(--muted); font-family: 'IBM Plex Mono', monospace; margin-bottom:20px;">Pedido feito no Consulado de Portugal em Luanda · gov.pt → "Visto estada temporária atividade desportiva amadora"</p>
+
+
+<div class="divider"></div>
+
+
+<!-- ======================================= -->
+<!-- PARTE 3 — PLANO DE AÇÃO -->
+<!-- ======================================= -->
+
+<div class="section-head">
+  <span class="sn">PARTE 03</span>
+  <h2>Plano de Ação — 3 Fases</h2>
+</div>
+
+<div class="phases">
+
+  <div class="phase-card p1">
+    <div class="ph-num">1</div>
+    <div class="ph-period">Meses 1–3 · Agora</div>
+    <div class="ph-title">Construir Prova em Angola</div>
+    <div class="ph-items">
+      <span>📹 Gravar vídeo de qualidade (esta semana)</span>
+      <span>📲 Contactar AFA e Petro Atlético</span>
+      <span>⚽ Entrar em competição local / pelada regular</span>
+      <span>📲 Contactar 1º de Agosto e outros clubes</span>
+      <span>🔄 Repetir contacto a cada 2 semanas sem resposta</span>
+    </div>
+  </div>
+
+  <div class="phase-card p2">
+    <div class="ph-num">2</div>
+    <div class="ph-period">Meses 3–6</div>
+    <div class="ph-title">Candidatura a Portugal</div>
+    <div class="ph-items">
+      <span>📧 Enviar candidatura a Desp. Moscavide + Estrela da Amadora</span>
+      <span>📋 Preencher formulário de scouting do Benfica</span>
+      <span>📄 Preparar documentação do visto</span>
+      <span>🏛️ Contactar Consulado de Portugal em Luanda</span>
+      <span>📞 Tratar do registo criminal em Angola</span>
+    </div>
+  </div>
+
+  <div class="phase-card p3">
+    <div class="ph-num">3</div>
+    <div class="ph-period">Quando clube aceitar</div>
+    <div class="ph-title">Entrada Legal em Portugal</div>
+    <div class="ph-items">
+      <span>✅ Clube emite termo de responsabilidade</span>
+      <span>✅ Pedido de visto E5 no Consulado</span>
+      <span>✅ FPF aceita transferência internacional</span>
+      <span>✅ Chegada + inscrição no sistema SCORE da FPF</span>
+      <span>✅ Primeira semana: testa ao nível do clube</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- TABELA RESUMO -->
+<div class="section-head" style="margin-top:24px;">
+  <span class="sn">3.1</span>
+  <h2 style="font-size:20px;">Mapa de ações por prioridade</h2>
+</div>
+
+<table class="plan-table">
+  <thead>
+    <tr>
+      <th>Ação</th>
+      <th>Quando</th>
+      <th>Onde</th>
+      <th>Detalhes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gravar vídeo</td>
+      <td><span class="tag tag-now">ESTA SEMANA</span></td>
+      <td><span class="tag tag-ao">🇦🇴 Angola</span></td>
+      <td>4–6 min. Câmera fixa. Dois pés. Situação de jogo real se possível. Cruzamento, 1x1, condução.</td>
+    </tr>
+    <tr>
+      <td>Contactar AFA</td>
+      <td><span class="tag tag-now">ESTA SEMANA</span></td>
+      <td><span class="tag tag-ao">🇦🇴 Angola</span></td>
+      <td>Instagram @academiafuteboldeangola. Mensagem direta com link do vídeo + dados pessoais.</td>
+    </tr>
+    <tr>
+      <td>Contactar Petro</td>
+      <td><span class="tag tag-now">ESTA SEMANA</span></td>
+      <td><span class="tag tag-ao">🇦🇴 Angola</span></td>
+      <td>Instagram/Facebook oficial do Petro Atlético de Luanda. Mesmo formato da mensagem.</td>
+    </tr>
+    <tr>
+      <td>Entrar em competição local</td>
+      <td><span class="tag tag-warn">MÊS 1</span></td>
+      <td><span class="tag tag-ao">🇦🇴 Angola</span></td>
+      <td>Qualquer torneio organizado. Futsal, campeonato de bairro, pelada regular. Visibilidade + evolução.</td>
+    </tr>
+    <tr>
+      <td>Candidatura clubes Portugal</td>
+      <td><span class="tag tag-warn">MÊS 3</span></td>
+      <td><span class="tag tag-pt">🇵🇹 Portugal</span></td>
+      <td>Desp. Moscavide, Estrela Amadora, Ac. Santarém. Email ao Departamento de Formação com vídeo.</td>
+    </tr>
+    <tr>
+      <td>Formulário Benfica scouting</td>
+      <td><span class="tag tag-warn">MÊS 3</span></td>
+      <td><span class="tag tag-pt">🇵🇹 Portugal</span></td>
+      <td>slbenfica.pt → Formação → Recrutamento. Preenche o formulário e fica registado.</td>
+    </tr>
+    <tr>
+      <td>Preparar visto E5</td>
+      <td><span class="tag tag-critical">QUANDO CLUBE ACEITAR</span></td>
+      <td><span class="tag tag-pt">🇵🇹 Portugal</span></td>
+      <td>Consulado de Portugal em Luanda. Documentos: passaporte, registo criminal, carta do clube, seguro.</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- QUOTE FINAL -->
+<div class="big-quote">
+  <div class="bq-mark">"</div>
+  <div class="bq-text">A verdade sem filtro: Portugal é o caminho mais realista para ir de Angola à Europa. Mas Angola tem de ser o primeiro passo. Precisas de jogo registado e vídeo antes de qualquer clube português te levar a sério. O treino em casa resolve a parte técnica. O que falta agora é contexto real de jogo e uma câmera.</div>
+  <div class="bq-source">— RELATÓRIO LP · PROGRAMA GLOBAL · LATERAL DIREITO</div>
+</div>
+
+
+<div class="alert yellow">
+  <strong>Lembra sempre:</strong> Nenhum clube europeu aceita jogadores sem documentação legal em ordem. Não viajes para Portugal sem garantia de clube e sem o visto correto. A carreira começa com disciplina documental — tal como começa com disciplina no treino.
+</div>
+
+
+<!-- FOOTER -->
+<div class="footer-bar">
+  <span>RELATÓRIO LP · COMO ENTRAR NUM CLUBE</span>
+  <span>🇦🇴 ANGOLA + 🇵🇹 PORTUGAL</span>
+  <span>LATERAL DIREITO · 17 ANOS · SEM CLUBE</span>
+</div>
+
+
+<!-- ===== PWA — Service Worker Registration ===== -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('[PWA] Service Worker registered:', reg.scope))
+        .catch(err => console.warn('[PWA] SW registration failed:', err));
+    });
+  }
+
+  // Install prompt — store and offer later
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    // Show a subtle install banner after 3s
+    setTimeout(() => {
+      if (!deferredPrompt) return;
+      const banner = document.createElement('div');
+      banner.id = 'pwa-banner';
+      banner.innerHTML = `
+        <span>📲 Instala este relatório como app</span>
+        <button id="pwa-install-btn">Instalar</button>
+        <button id="pwa-dismiss-btn">✕</button>
+      `;
+      banner.style.cssText = \`
+        position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+        background: #111; border: 1px solid #00C851; color: #e8e8e8;
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 18px; z-index: 9999;
+        font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+        letter-spacing: 0.5px; box-shadow: 0 4px 24px rgba(0,200,81,0.15);
+        max-width: calc(100vw - 32px);
+      \`;
+      document.body.appendChild(banner);
+
+      document.getElementById('pwa-install-btn').style.cssText = \`
+        background: #00C851; color: #000; border: none; cursor: pointer;
+        padding: 6px 14px; font-family: 'IBM Plex Mono', monospace;
+        font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      \`;
+      document.getElementById('pwa-dismiss-btn').style.cssText = \`
+        background: transparent; color: #555; border: none; cursor: pointer;
+        font-size: 14px; padding: 0 4px;
+      \`;
+
+      document.getElementById('pwa-install-btn').addEventListener('click', () => {
+        banner.remove();
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(choice => { deferredPrompt = null; });
+      });
+      document.getElementById('pwa-dismiss-btn').addEventListener('click', () => banner.remove());
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
